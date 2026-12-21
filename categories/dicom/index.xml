@@ -31,4 +31,27 @@
 &lt;p&gt;私有 Tag (gggg, xxxx)&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;
-&lt;p&gt;Group number (gggg) 必须为奇数 (odd)，并且 (0001, xxxx)，(0003, xxxx)，(0005, xxxx)，(0007, xxxx)，(FFFF, xxxx) 不允许使用。&lt;/p&gt;</description></item><item><title>DICOM图像像素相关Tag说明</title><link>https://kira-96.github.io/posts/dicom%E5%9B%BE%E5%83%8F%E5%83%8F%E7%B4%A0%E7%9B%B8%E5%85%B3tag%E8%AF%B4%E6%98%8E/</link><pubDate>Mon, 15 Jun 2020 10:30:00 +0800</pubDate><guid>https://kira-96.github.io/posts/dicom%E5%9B%BE%E5%83%8F%E5%83%8F%E7%B4%A0%E7%9B%B8%E5%85%B3tag%E8%AF%B4%E6%98%8E/</guid><description>DICOM图像相关</description></item><item><title>三维图形矩阵变换</title><link>https://kira-96.github.io/posts/%E4%B8%89%E7%BB%B4%E5%9B%BE%E5%BD%A2%E7%9F%A9%E9%98%B5%E5%8F%98%E6%8D%A2/</link><pubDate>Tue, 05 May 2020 13:30:10 +0800</pubDate><guid>https://kira-96.github.io/posts/%E4%B8%89%E7%BB%B4%E5%9B%BE%E5%BD%A2%E7%9F%A9%E9%98%B5%E5%8F%98%E6%8D%A2/</guid><description>DICOM图像方位相关</description></item></channel></rss>
+&lt;p&gt;Group number (gggg) 必须为奇数 (odd)，并且 (0001, xxxx)，(0003, xxxx)，(0005, xxxx)，(0007, xxxx)，(FFFF, xxxx) 不允许使用。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;(gggg, 0000) were Group Length Elements, which have been retired.（已弃用）&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;(gggg, 0001-000F)，(gggg, 0100-0FFF) 不允许使用。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;(gggg, 0010-00FF) 供私有tag创建者（Private Creator）使用，用于在该group中插入一个未使用的标识码（identification code），私有标识码的VR应该为LO (Long String)，VM应该为1。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;(gggg, 1000-FFFF) 为 Data Element。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Private Creator 和 Data Element 的对应关系为：&lt;/p&gt;
+&lt;p&gt;例：&lt;/p&gt;
+&lt;p&gt;Data Element (0029, 1000-10FF) 的 Private Creator 是 (0029, 0010)&lt;/p&gt;
+&lt;p&gt;Data Element (0029, 1100-11FF) 的 Private Creator 是 (0029, 0011)&lt;/p&gt;
+&lt;p&gt;Data Element (0029, 1200-12FF) 的 Private Creator 是 (0029, 0012)&lt;/p&gt;
+&lt;p&gt;……&lt;/p&gt;
+&lt;p&gt;Data Element (0029, FF00-FFFF) 的 Private Creator 是 (0029, 00FF)&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</description></item><item><title>DICOM图像像素相关Tag说明</title><link>https://kira-96.github.io/posts/dicom%E5%9B%BE%E5%83%8F%E5%83%8F%E7%B4%A0%E7%9B%B8%E5%85%B3tag%E8%AF%B4%E6%98%8E/</link><pubDate>Mon, 15 Jun 2020 10:30:00 +0800</pubDate><guid>https://kira-96.github.io/posts/dicom%E5%9B%BE%E5%83%8F%E5%83%8F%E7%B4%A0%E7%9B%B8%E5%85%B3tag%E8%AF%B4%E6%98%8E/</guid><description>DICOM图像相关</description></item><item><title>三维图形矩阵变换</title><link>https://kira-96.github.io/posts/%E4%B8%89%E7%BB%B4%E5%9B%BE%E5%BD%A2%E7%9F%A9%E9%98%B5%E5%8F%98%E6%8D%A2/</link><pubDate>Tue, 05 May 2020 13:30:10 +0800</pubDate><guid>https://kira-96.github.io/posts/%E4%B8%89%E7%BB%B4%E5%9B%BE%E5%BD%A2%E7%9F%A9%E9%98%B5%E5%8F%98%E6%8D%A2/</guid><description>DICOM图像方位相关</description></item></channel></rss>
