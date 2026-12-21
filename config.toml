@@ -1,6 +1,6 @@
 baseURL = "https://kira-96.github.io/"
 defaultContentLanguage = "zh"
-languageCode = "zh"
+locale = "zh"
 title = "✨kiraの博客"
 author = "kira"
 copyright = "© 2019-2026 [kira's blog](/) · LICENSED under [CC-BY-4.0](https://github.com/kira-96/kira-96.github.io/tree/main/LICENSE)"
