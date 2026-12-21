@@ -62,48 +62,78 @@
     text-overflow: ellipsis;
 }
 
-.mac-title:hover {
-    overflow: visible;
-    white-space: normal;
-    /* background: rgba(0,0,0,0.8); */
-    padding: 2px 6px;
-    border-radius: 4px;
-}
-
-/* 代码内容 */
+/* 代码内容：用 grid 行高过渡实现可中断、无跳变的折叠动画 */
 .mac-content {
-    overflow-x: auto;
-    margin: -10px 0 -10px 0;
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     position: relative;
-    transition: height 0.3s ease-out, opacity 0.2s ease;
+    transition: grid-template-rows 0.25s ease-out, opacity 0.2s ease;
 }
 
-.mac-content.folded {
-    max-height: 0;
+.mac-content > * {
+    min-height: 0;
     overflow: hidden;
-    opacity: 0;
+}
+
+/* 抵消主题给 .md-content .highlight / pre 加的外边距与圆角，让代码区贴齐标题栏下方和容器底边 */
+.mac-codeblock .mac-content > .highlight,
+.mac-codeblock .mac-content > pre {
     margin: 0;
 }
 
-.fold-button {
-    background: none;
-    border: none;
-    color: #a0a0a0;
-    cursor: pointer;
-    font-size: 0.85em;
-    padding: 2px 6px;
-    border-radius: 4px;
-    transition: all 0.2s ease;
+.mac-codeblock .mac-content > .highlight {
+    border-radius: 0;
 }
 
-.fold-button.folded {
+.mac-codeblock .mac-content code {
+    border-radius: 0;
+}
+
+/* 横向滚动时固定行号列 */
+.mac-codeblock .mac-content .lntable .lntd:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--code-block-bg);
+}
+
+.mac-content.folded {
+    grid-template-rows: 0fr;
+    opacity: 0;
+}
+
+.fold-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #a0a0a0;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fold-button svg {
+    transition: transform 0.25s ease;
+}
+
+.fold-button.folded svg {
     transform: rotate(180deg);
 }
 
 .fold-button:hover {
     background: rgba(255,255,255,0.1);
     color: #fff;
-    /* transform: rotate(180deg); */
+}
+
+.fold-button:focus-visible {
+    outline: 2px solid rgba(255,255,255,0.6);
+    outline-offset: 1px;
 }
 
 @media screen and (max-width: 340px) {

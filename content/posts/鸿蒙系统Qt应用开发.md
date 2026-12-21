@@ -77,7 +77,7 @@ D:\harmonyos\mingw64
 
 ### 2.3 配置编译环境
 
-``` bat
+``` cmd
 :: 设置Qt版本
 SET QT_VERSION=5.15.16
 
@@ -99,7 +99,7 @@ arm64-v8a
 
 配置 OHOS-SDK
 
-``` bat
+``` cmd
 :: set NATIVE_OHOS_SDK
 SET NATIVE_OHOS_SDK=D:/openharmony/native
 
@@ -112,7 +112,7 @@ SET LLVM_INSTALL_DIR=%NATIVE_OHOS_SDK%/llvm
 
 设置Qt路径
 
-``` bat
+``` cmd
 :: 设置Qt文件夹路径
 SET QT_PATH=D:/harmonyos
 :: 设置Qt源代码目录
@@ -125,7 +125,7 @@ SET BUILD_DIR=%QT_PATH%/%QT_VERSION%/build-%OHOS_ARCH%
 
 设置PATH环境变量
 
-``` bat
+``` cmd
 :: 把Perl和MingW工具链的路径添加到PATH
 SET PATH=D:/Strawberry/perl/bin;%QT_PATH%/mingw64/bin;%QT_PATH%/mingw64/libexec/gcc/x86_64-w64-mingw32/13.2.0;C:/Program Files/Python314;%PATH%
 :: 补充设置qtbase\bin和gnuwin32\bin
@@ -134,35 +134,51 @@ SET PATH=%SRC_QT%\qtbase\bin;%SRC_QT%\gnuwin32\bin;%PATH%
 
 编译前配置
 
-``` bat
+``` cmd
 :: set QT_SKIPS
-SET QT_SKIPS=-skip doc -skip qtactiveqt -skip qtandroidextras -skip qtcanvas3d -skip qtdoc -skip qtfeedback -skip qtgamepad -skip qtlocation -skip qtmacextras -skip qtnetworkauth -skip qtpim -skip qtpurchasing -skip qtqa -skip qtremoteobjects -skip qtrepotools -skip qtscript -skip qtsystems -skip qttools -skip qtwayland -skip qtwebchannel -skip qtwebengine -skip qtwebglplugin -skip qtwinextras -skip qtx11extras -skip qtopcua -skip qtknx -skip qtconnectivity -skip coap
+SET QT_SKIPS=-skip doc -skip qtactiveqt -skip qtandroidextras -skip qtcanvas3d
+-skip qtdoc -skip qtfeedback -skip qtgamepad -skip qtlocation -skip qtmacextras
+-skip qtnetworkauth -skip qtpim -skip qtpurchasing -skip qtqa -skip qtremoteobjects
+-skip qtrepotools -skip qtscript -skip qtsystems -skip qttools -skip qtwayland
+-skip qtwebchannel -skip qtwebengine -skip qtwebglplugin -skip qtwinextras
+-skip qtx11extras -skip qtopcua -skip qtknx -skip qtconnectivity -skip coap
 ```
 
-``` bat
+``` cmd
 :: 根据需要进行全新构建（删除旧的build文件夹目录）
 rmdir /s /q "%BUILD_DIR%"
 :: 创建并进入构建目录：
 mkdir "%BUILD_DIR%" && cd /d "%BUILD_DIR%"
 ```
 
-``` bat
+``` cmd
 :: configure
-call %SRC_QT%\configure.bat -v -xplatform ohos-clang -device-option CROSS_COMPILE=%LLVM_INSTALL_DIR%\bin -prefix /data/storage/el1/bundle/libs/x86_64 -extprefix %INSTALL_DIR% -opensource -confirm-license -release -no-use-gold-linker -no-gcc-sysroot %QT_SKIPS% -no-dbus -nomake tests -nomake examples -c++std c++14 -ohos-arch %OHOS_ARCH% QMAKE_CXXFLAGS+=-Wno-error QMAKE_CFLAGS+=-Wno-error
+call %SRC_QT%\configure.bat
+-v -xplatform ohos-clang
+-device-option CROSS_COMPILE=%LLVM_INSTALL_DIR%\bin
+-prefix /data/storage/el1/bundle/libs/x86_64
+-extprefix %INSTALL_DIR%
+-opensource -confirm-license -release
+-no-use-gold-linker -no-gcc-sysroot
+ %QT_SKIPS% -no-dbus -nomake tests -nomake examples
+ -c++std c++14
+ -ohos-arch %OHOS_ARCH%
+ QMAKE_CXXFLAGS+=-Wno-error
+ QMAKE_CFLAGS+=-Wno-error
 ```
 
 其中`-prefix`为`/data/storage/el1/bundle/libs/x86_64`，如果需要为arm64架构编译，就修改为`/data/storage/el1/bundle/libs/arm64`。
 
 ## 3 编译安装
 
-``` sh
+``` cmd
 mingw32-make -j8
 mingw32-make install
 ```
 
 编译完成后，应该可以在`INSTALL_DIR`（例如：D:/harmonyos/5.15.16-x86_64）看到如下文件目录：
 
-```
+``` {title="INSTALL_DIR"}
 5.15.16-x86_64/
 ├── bin/
 ├── doc/
@@ -261,11 +277,11 @@ entry/libs/arm64-v8a/
 
 使用Qt源码自带的模板工程，创建HarmonyOS工程：
 
-``` bat
-openharmonydeployqt.exe \
---template-dir %SRC_QT%\qtbase\src\harmonyos\templates \
---sdk-dir %NATIVE_OHOS_SDK% \
---output-dir C:\Users\user\DevEcoStudioProjects\QtApp1 \
+``` cmd
+openharmonydeployqt.exe
+--template-dir %SRC_QT%\qtbase\src\harmonyos\templates
+--sdk-dir %NATIVE_OHOS_SDK%
+--output-dir C:\Users\user\DevEcoStudioProjects\QtApp1
 --library D:\your_app\build\OHOS_Qt_5_15_16_x86_64_Release\libyour_app.so
 ```
 
@@ -302,7 +318,7 @@ llvm-readelf -d libyour_app.so
 
 修改`entry/src/main/ets/common/QtAppConstants.ets`，将`APP_LIBRARY_NAME = libwidgettest.so`，修改为应用的动态库名字，例如：
 
-``` ts
+``` ts {title="QtAppConstants.ets", hl_lines=[1]}
 export const APP_LIBRARY_NAME = 'libyour_app.so';
 export const LOG_DOMAIN = 0x0000;
 export const LOG_TAG = 'ohosQtTemplate';
@@ -310,7 +326,7 @@ export const LOG_TAG = 'ohosQtTemplate';
 
 修改`build-profile.json5`，修改SdkVersion，例如：
 
-``` json
+``` json {title="build-profile.json5", hl_lines=["8-9"]}
 {
   "app": {
     "signingConfigs": [],

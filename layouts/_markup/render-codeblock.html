@@ -1,26 +1,30 @@
-{{- $title := .Attributes.title | default .Type -}}
+{{- $title := .Attributes.title | default .Type | default "code" -}}
 
 <div class="mac-codeblock">
   <!-- 顶部标题栏 -->
   <div class="mac-titlebar">
     <!-- 左侧控制按钮 -->
-    <div class="mac-left-group">
+    <div class="mac-left-group" aria-hidden="true">
       <span class="mac-close"></span>
       <span class="mac-minimize"></span>
       <span class="mac-expand"></span>
     </div>
-    
+
     <!-- 中间语言标签 -->
     <div class="mac-title" title="{{ $title }}">{{ $title }}</div>
-    
+
     <!-- 右侧功能按钮 -->
     <div class="mac-right-group">
-      <button class="fold-button">&#9660;</button>
+      <button class="fold-button" type="button" title="折叠 / 展开" aria-label="折叠或展开代码" aria-expanded="true">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
     </div>
   </div>
-  
+
   <!-- 代码内容 -->
   <div class="mac-content">
-    {{- highlight .Inner .Type .Options -}}
+    {{- (transform.HighlightCodeBlock .).Wrapped -}}
   </div>
 </div>
