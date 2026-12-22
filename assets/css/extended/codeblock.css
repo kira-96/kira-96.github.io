@@ -1,11 +1,35 @@
-/* 代码块容器 */
+/* 代码块容器：颜色变量默认浅色主题，深色主题覆盖 */
 .mac-codeblock {
+    --mac-window-bg: #e8e8e8;
+    --mac-code-bg: #f8f8f8;
+    --mac-code-fg: #1f1f1f;
+    --mac-title-color: #5a5a5a;
+    --mac-button-color: #5a5a5a;
+    --mac-button-hover-bg: rgba(0, 0, 0, 0.06);
+    --mac-button-hover-color: #1f1f1f;
+    --mac-focus-outline: rgba(0, 0, 0, 0.4);
+    --mac-divider: rgba(0, 0, 0, 0.08);
+    --mac-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.08);
+    --code-block-bg: var(--mac-code-bg);
     position: relative;
-    background: #282a36;
+    background: var(--mac-window-bg);
     border-radius: 8px;
     margin: 1.5em 0;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    box-shadow: var(--mac-shadow);
     overflow: hidden;
+}
+
+:root[data-theme="dark"] .mac-codeblock {
+    --mac-window-bg: #343746;
+    --mac-code-bg: #282a36;
+    --mac-code-fg: #f8f8f2;
+    --mac-title-color: #b8b8c4;
+    --mac-button-color: #b8b8c4;
+    --mac-button-hover-bg: rgba(255, 255, 255, 0.1);
+    --mac-button-hover-color: #fff;
+    --mac-focus-outline: rgba(255, 255, 255, 0.6);
+    --mac-divider: rgba(0, 0, 0, 0.25);
+    --mac-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 /* 标题栏 */
@@ -17,6 +41,7 @@
     padding: 4px 8px;
     background: transparent;
     border-radius: 8px 8px 0 0;
+    box-shadow: inset 0 -1px 0 var(--mac-divider);
 }
 
 .mac-left-group,
@@ -54,7 +79,7 @@
 .mac-title {
     flex: 1;
     max-width: 60%;
-    color: #a0a0a0;
+    color: var(--mac-title-color);
     font-size: 0.85em;
     text-align: center;
     white-space: nowrap;
@@ -68,6 +93,7 @@
     grid-template-rows: 1fr;
     grid-template-columns: minmax(0, 1fr);
     position: relative;
+    color: var(--mac-code-fg);
     transition: grid-template-rows 0.25s ease-out, opacity 0.2s ease;
 }
 
@@ -88,6 +114,7 @@
 
 .mac-codeblock .mac-content code {
     border-radius: 0;
+    color: var(--mac-code-fg);
 }
 
 /* 横向滚动时固定行号列 */
@@ -113,7 +140,7 @@
     background: transparent;
     border: none;
     border-radius: 6px;
-    color: #a0a0a0;
+    color: var(--mac-button-color);
     cursor: pointer;
     transition: background 0.15s ease, color 0.15s ease;
 }
@@ -127,12 +154,12 @@
 }
 
 .fold-button:hover {
-    background: rgba(255,255,255,0.1);
-    color: #fff;
+    background: var(--mac-button-hover-bg);
+    color: var(--mac-button-hover-color);
 }
 
 .fold-button:focus-visible {
-    outline: 2px solid rgba(255,255,255,0.6);
+    outline: 2px solid var(--mac-focus-outline);
     outline-offset: 1px;
 }
 

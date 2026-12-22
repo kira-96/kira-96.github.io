@@ -1,12 +1,63 @@
 {{- /* Comments area start */ -}}
 {{- /* to add comments read => https://gohugo.io/content-management/comments/ */ -}}
 {{- if site.Params.utterances.enabled }}
-<script src="https://utteranc.es/client.js"
-        repo="{{ site.Params.utterances.repo }}"
-        issue-term="{{ site.Params.utterances.issueTerm }}"
-        theme="{{ site.Params.utterances.theme }}"
-        crossorigin="anonymous"
-        async>
+{{- $lightTheme := site.Params.utterances.theme | default "github-light" }}
+{{- $darkTheme := site.Params.utterances.darkTheme | default "github-dark" }}
+<script>
+(function () {
+    var UTTERANCES_ORIGIN = "https://utteranc.es";
+    var LIGHT_THEME = {{ $lightTheme }};
+    var DARK_THEME = {{ $darkTheme }};
+    var root = document.documentElement;
+    var iframe = null;
+    var iframeReady = false;
+    var iframeTheme = currentTheme();
+
+    function currentTheme() {
+        return root.dataset.theme === "dark" ? DARK_THEME : LIGHT_THEME;
+    }
+
+    function syncTheme() {
+        if (!iframe || !iframeReady) {
+            return;
+        }
+        var theme = currentTheme();
+        if (theme === iframeTheme) {
+            return;
+        }
+        iframe.contentWindow.postMessage({ type: "set-theme", theme: theme }, UTTERANCES_ORIGIN);
+        iframeTheme = theme;
+    }
+
+    // 按当前主题创建 client.js，让 iframe 首次加载就用对主题
+    var script = document.createElement("script");
+    script.src = UTTERANCES_ORIGIN + "/client.js";
+    script.setAttribute("repo", {{ site.Params.utterances.repo }});
+    script.setAttribute("issue-term", {{ site.Params.utterances.issueTerm }});
+    script.setAttribute("theme", iframeTheme);
+    script.setAttribute("crossorigin", "anonymous");
+    script.async = true;
+    var me = document.currentScript;
+    me.parentNode.insertBefore(script, me.nextSibling);
+
+    new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+    // utterances 在 iframe 内注册好主题监听并渲染后会发送 resize 消息，以此作为就绪信号，
+    // 补发一次加载期间发生的主题切换
+    window.addEventListener("message", function (event) {
+        if (event.origin !== UTTERANCES_ORIGIN || !event.data || event.data.type !== "resize") {
+            return;
+        }
+        if (!iframe) {
+            iframe = document.querySelector(".utterances-frame");
+        }
+        if (!iframe) {
+            return;
+        }
+        iframeReady = true;
+        syncTheme();
+    });
+})();
 </script>
 {{- end }}
 {{- /* Comments area end */ -}}
