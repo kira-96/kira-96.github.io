@@ -44,13 +44,13 @@ pvData (Process Variable Data, 过程变量数据) 是EPICS核心软件的一部
 </span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-Makefile data-lang=Makefile><span class=line><span class=cl><span class=c># example/iocExampleApp/src/Makefile
 </span></span></span><span class=line><span class=cl>
 </span></span><span class=line><span class=cl><span class=c># Link QSRV (pvAccess Server) if available
-</span></span></span><span class=line><span class=cl><span class=err>ifdef</span> <span class=err>EPICS_QSRV_MAJOR_VERSION</span>
-</span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_LIBS</span> <span class=o>+=</span> qsrv
+</span></span></span><span class=line><span class=cl><span class=cp>ifdef EPICS_QSRV_MAJOR_VERSION
+</span></span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_LIBS</span> <span class=o>+=</span> qsrv
 </span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_LIBS</span> <span class=o>+=</span> <span class=k>$(</span>EPICS_BASE_PVA_CORE_LIBS<span class=k>)</span>
 </span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_DBD</span> <span class=o>+=</span> PVAServerRegister.dbd
 </span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_DBD</span> <span class=o>+=</span> qsrv.dbd
-</span></span><span class=line><span class=cl><span class=err>endif</span>
-</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cp>endif
+</span></span></span><span class=line><span class=cl>
 </span></span><span class=line><span class=cl><span class=c># Finally link IOC to the EPICS Base libraries
 </span></span></span><span class=line><span class=cl><span class=nv>iocExampleApp_LIBS</span> <span class=o>+=</span> <span class=k>$(</span>EPICS_BASE_IOC_LIBS<span class=k>)</span>
 </span></span></code></pre></td></tr></table></div></div></div></div><p>编译运行IOC后，可直接使用<code>pvget</code>、<code>pvput</code>、<code>pvmonitor</code>、<code>pvinfo</code>等命令行工具访问过程变量。</p><h2 id=添加-pvxs-到-ioc>添加 PVXS 到 IOC<a hidden class=anchor aria-hidden=true href=#添加-pvxs-到-ioc>#</a></h2><p>需要先编译完成EPICS V7。</p><p><strong>源码构建 PVXS</strong>
@@ -80,12 +80,13 @@ pvData (Process Variable Data, 过程变量数据) 是EPICS核心软件的一部
 </span><span class=lnt>4
 </span><span class=lnt>5
 </span><span class=lnt>6
-</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-Makefile data-lang=Makefile><span class=line><span class=cl><span class=err>ifneq</span> <span class=err>(,</span><span class=k>$(</span><span class=nv>filter</span> <span class=nv>linux</span>-%,<span class=k>$(</span><span class=nv>EPICS_HOST_ARCH</span><span class=k>))</span><span class=err>)</span>
-</span></span><span class=line><span class=cl><span class=c># cross mingw hosted on linux
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-Makefile data-lang=Makefile><span class=line><span class=cl><span class=cp>ifneq (,$(filter linux-%,$(EPICS_HOST_ARCH)))
+</span></span></span><span class=line><span class=cl><span class=c># cross mingw hosted on linux
 </span></span></span><span class=line><span class=cl><span class=nv>CMAKE_TOOLCHAIN_windows-x64-mingw</span> <span class=o>?=</span> x86_64-w64-mingw32
 </span></span><span class=line><span class=cl><span class=c># 添加下面一行
 </span></span></span><span class=line><span class=cl><span class=nv>CMAKE_TOOLCHAIN_$(EPICS_HOST_ARCH)</span> <span class=o>?=</span> <span class=k>$(</span>EPICS_HOST_ARCH<span class=k>)</span>.cmake
-</span></span><span class=line><span class=cl><span class=err>endif</span></span></span></code></pre></td></tr></table></div></div></div></div><p><em>linux-loong64.cmake</em></p><div class=mac-codeblock><div class=mac-titlebar><div class=mac-left-group aria-hidden=true><span class=mac-close></span>
+</span></span><span class=line><span class=cl><span class=cp>endif
+</span></span></span></code></pre></td></tr></table></div></div></div></div><p><em>linux-loong64.cmake</em></p><div class=mac-codeblock><div class=mac-titlebar><div class=mac-left-group aria-hidden=true><span class=mac-close></span>
 <span class=mac-minimize></span>
 <span class=mac-expand></span></div><div class=mac-title title=linux-loong64.cmake>linux-loong64.cmake</div><div class=mac-right-group><button class=fold-button type=button title="折叠 / 展开" aria-label=折叠或展开代码 aria-expanded=true>
 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div></div><div class=mac-content><div class=highlight title=linux-loong64.cmake><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
@@ -96,14 +97,14 @@ pvData (Process Variable Data, 过程变量数据) 是EPICS核心软件的一部
 </span><span class=lnt>6
 </span><span class=lnt>7
 </span><span class=lnt>8
-</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-cmake data-lang=cmake><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_SYSTEM_NAME</span> <span class=s>Linux</span><span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_SYSTEM_PROCESSOR</span> <span class=s>AMD64</span><span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_C_COMPILER</span> <span class=s>loongarch64-linux-gnu-gcc</span><span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_CXX_COMPILER</span> <span class=s>loongarch64-linux-gnu-g++</span><span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_FIND_ROOT_PATH</span>  <span class=s>/usr/linux-loong64</span> <span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_FIND_ROOT_PATH_MODE_PROGRAM</span> <span class=s>NEVER</span><span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_FIND_ROOT_PATH_MODE_LIBRARY</span> <span class=s>ONLY</span><span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_FIND_ROOT_PATH_MODE_INCLUDE</span> <span class=s>ONLY</span><span class=p>)</span></span></span></code></pre></td></tr></table></div></div></div></div><p>交叉编译：</p><div class=mac-codeblock><div class=mac-titlebar><div class=mac-left-group aria-hidden=true><span class=mac-close></span>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-cmake data-lang=cmake><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_SYSTEM_NAME</span> <span class=s>Linux</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_SYSTEM_PROCESSOR</span> <span class=s>AMD64</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_C_COMPILER</span> <span class=s>loongarch64-linux-gnu-gcc</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_CXX_COMPILER</span> <span class=s>loongarch64-linux-gnu-g++</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_FIND_ROOT_PATH</span>  <span class=s>/usr/linux-loong64</span> <span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_FIND_ROOT_PATH_MODE_PROGRAM</span> <span class=s>NEVER</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_FIND_ROOT_PATH_MODE_LIBRARY</span> <span class=s>ONLY</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_FIND_ROOT_PATH_MODE_INCLUDE</span> <span class=s>ONLY</span><span class=p>)</span></span></span></code></pre></td></tr></table></div></div></div></div><p>交叉编译：</p><div class=mac-codeblock><div class=mac-titlebar><div class=mac-left-group aria-hidden=true><span class=mac-close></span>
 <span class=mac-minimize></span>
 <span class=mac-expand></span></div><div class=mac-title title=shell>shell</div><div class=mac-right-group><button class=fold-button type=button title="折叠 / 展开" aria-label=折叠或展开代码 aria-expanded=true>
 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div></div><div class=mac-content><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
@@ -141,19 +142,19 @@ pvData (Process Variable Data, 过程变量数据) 是EPICS核心软件的一部
 </span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-Makefile data-lang=Makefile><span class=line><span class=cl><span class=c># example/iocExampleApp/src/Makefile
 </span></span></span><span class=line><span class=cl>
 </span></span><span class=line><span class=cl><span class=c># Link PVXS if available
-</span></span></span><span class=line><span class=cl><span class=err>ifdef</span> <span class=err>PVXS_MAJOR_VERSION</span>
-</span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_LIBS</span> <span class=o>+=</span> pvxsIoc pvxs
+</span></span></span><span class=line><span class=cl><span class=cp>ifdef PVXS_MAJOR_VERSION
+</span></span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_LIBS</span> <span class=o>+=</span> pvxsIoc pvxs
 </span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_DBD</span> <span class=o>+=</span> pvxsIoc.dbd
-</span></span><span class=line><span class=cl><span class=err>else</span>
-</span></span><span class=line><span class=cl><span class=c># Link QSRV (pvAccess Server) if available
-</span></span></span><span class=line><span class=cl><span class=err>ifdef</span> <span class=err>EPICS_QSRV_MAJOR_VERSION</span>
-</span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_LIBS</span> <span class=o>+=</span> qsrv
+</span></span><span class=line><span class=cl><span class=cp>else
+</span></span></span><span class=line><span class=cl><span class=c># Link QSRV (pvAccess Server) if available
+</span></span></span><span class=line><span class=cl><span class=cp>ifdef EPICS_QSRV_MAJOR_VERSION
+</span></span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_LIBS</span> <span class=o>+=</span> qsrv
 </span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_LIBS</span> <span class=o>+=</span> <span class=k>$(</span>EPICS_BASE_PVA_CORE_LIBS<span class=k>)</span>
 </span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_DBD</span> <span class=o>+=</span> PVAServerRegister.dbd
 </span></span><span class=line><span class=cl>    <span class=nv>iocExampleApp_DBD</span> <span class=o>+=</span> qsrv.dbd
-</span></span><span class=line><span class=cl><span class=err>endif</span>
-</span></span><span class=line><span class=cl><span class=err>endif</span>
-</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cp>endif
+</span></span></span><span class=line><span class=cl><span class=cp>endif
+</span></span></span><span class=line><span class=cl>
 </span></span><span class=line><span class=cl><span class=c># Finally link IOC to the EPICS Base libraries
 </span></span></span><span class=line><span class=cl><span class=nv>iocExampleApp_LIBS</span> <span class=o>+=</span> <span class=k>$(</span>EPICS_BASE_IOC_LIBS<span class=k>)</span>
 </span></span></code></pre></td></tr></table></div></div></div></div><p><code>pvxsIoc</code>只应包含在IOC中，在编写应用程序时只应该依赖<code>pvxs</code>。</p><p><strong>编译运行</strong></p><div class=mac-codeblock><div class=mac-titlebar><div class=mac-left-group aria-hidden=true><span class=mac-close></span>

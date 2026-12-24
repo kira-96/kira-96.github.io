@@ -76,23 +76,23 @@
 </span><span class=lnt>20
 </span><span class=lnt>21
 </span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-cmake data-lang=cmake><span class=line><span class=cl><span class=c># cmake中的写法
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_INCLUDE_CURRENT_DIR</span> <span class=s>ON</span><span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=c># 添加 Qt Remote Objects 支持
-</span></span></span><span class=line><span class=cl><span class=nb>find_package</span><span class=p>(</span><span class=s>Qt6</span> <span class=s>REQUIRED</span> <span class=s>COMPONENTS</span> <span class=s>Core</span> <span class=s>RemoteObjects</span><span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=c># 服务端项目（生成源对象）
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nb>set</span><span class=p>(</span><span class=s>CMAKE_INCLUDE_CURRENT_DIR</span> <span class=s>ON</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 添加 Qt Remote Objects 支持
+</span></span></span><span class=line><span class=cl><span class=nb>find_package</span><span class=p>(</span><span class=s>Qt6</span> <span class=s>REQUIRED</span> <span class=s>COMPONENTS</span> <span class=s>Core</span> <span class=s>RemoteObjects</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 服务端项目（生成源对象）
 </span></span></span><span class=line><span class=cl><span class=nb>qt_add_repc_sources</span><span class=p>(</span><span class=o>${</span><span class=nv>PROJECT_NAME</span><span class=o>}</span>
 </span></span><span class=line><span class=cl>    <span class=s>devicecontroller.rep</span>
-</span></span><span class=line><span class=cl><span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=c># 客户端项目（生成副本对象）
+</span></span><span class=line><span class=cl><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 客户端项目（生成副本对象）
 </span></span></span><span class=line><span class=cl><span class=nb>qt_add_repc_replicas</span><span class=p>(</span><span class=o>${</span><span class=nv>PROJECT_NAME</span><span class=o>}</span>
 </span></span><span class=line><span class=cl>    <span class=s>devicecontroller.rep</span>
-</span></span><span class=line><span class=cl><span class=p>)</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=c># 同时生成源对象和副本对象的头文件
+</span></span><span class=line><span class=cl><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 同时生成源对象和副本对象的头文件
 </span></span></span><span class=line><span class=cl><span class=nb>qt_add_repc_merged</span><span class=p>(</span><span class=o>${</span><span class=nv>PROJECT_NAME</span><span class=o>}</span>
 </span></span><span class=line><span class=cl>    <span class=s>devicecontroller.rep</span>
 </span></span><span class=line><span class=cl><span class=p>)</span></span></span></code></pre></td></tr></table></div></div></div></div><p>添加完成后，构建一下项目，可以看到生成了源对象头文件<em>rep_devicecontroller_source.h</em>和副本对象头文件<em>rep_devicecontroller_replica.h</em>。</p><div class=mac-codeblock><div class=mac-titlebar><div class=mac-left-group aria-hidden=true><span class=mac-close></span>

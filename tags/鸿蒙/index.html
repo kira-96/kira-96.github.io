@@ -7,10 +7,12 @@
 <a href=/tags/%E9%B8%BF%E8%92%99/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" height="23"><path d="M4 11a9 9 0 019 9"/><path d="M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1"/></svg></a></h1></header><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>鸿蒙系统Qt应用开发</h2></header><div class=entry-content><p>前言 本文记录在 Windows 开发主机 上搭建 Qt for HarmonyOS 开发环境，并将 Qt 5.15.16 应用部署到 HarmonyOS 模拟器的完整过程。
 主要内容包括：
 Qt 5.15.16 HarmonyOS 快照源码下载 Windows 下配置 Qt Creator、Clang、Make 工具和 SDK 交叉编译 Qt 库 配置 Qt Creator 创建 HarmonyOS 工程 最终在 x86_64 HarmonyOS 模拟器上运行成功，自定义 Qt 应用。
-1. Qt版本与开发环境 使用的 Qt 快照地址：
-code https://download.qt.io/snapshots/qt/qt-for-harmonyos/5.15.16/ 下载的源码包：
-code qt-harmonyos-src-5.15.16-20260930.zip 开发环境大致为：
-...</p></div><footer class=entry-footer><span title=2026-12-21T08:47:07+08:00>2026年12月21日</span>&nbsp;·&nbsp;<span>4 分钟</span>&nbsp;·&nbsp;<span>706 字</span></footer><a class=entry-link aria-label="post link to 鸿蒙系统Qt应用开发" href=https://kira-96.github.io/posts/%E9%B8%BF%E8%92%99%E7%B3%BB%E7%BB%9Fqt%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/></a></article></main><footer class=footer><span>© 2019-2026 <a href=/>kira&rsquo;s blog</a> · LICENSED under <a href=https://github.com/kira-96/kira-96.github.io/tree/main/LICENSE>CC-BY-4.0</a></span> ·
+1. Qt版本与开发环境 使用的 Qt 快照地址：https://download.qt.io/snapshots/qt/qt-for-harmonyos/5.15.16/
+下载的源码包：qt-harmonyos-src-5.15.16-20260930.zip
+开发环境为：
+Qt Creator； DevEco Studio； HarmonyOS SDK 与 Native 工具链； x86_64 HarmonyOS 模拟器； Qt Wiki 发布页标注该版本面向 HarmonyOS API 20+，但具体兼容性仍应以实际 SDK、系统镜像和设备为准。
+2. Windows 下的交叉编译准备 2.1 安装基础工具 提前安装好以下工具：
+...</p></div><footer class=entry-footer><span title=2026-12-21T08:47:07+08:00>2026年12月21日</span>&nbsp;·&nbsp;<span>4 分钟</span>&nbsp;·&nbsp;<span>724 字</span></footer><a class=entry-link aria-label="post link to 鸿蒙系统Qt应用开发" href=https://kira-96.github.io/posts/%E9%B8%BF%E8%92%99%E7%B3%BB%E7%BB%9Fqt%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/></a></article></main><footer class=footer><span>© 2019-2026 <a href=/>kira&rsquo;s blog</a> · LICENSED under <a href=https://github.com/kira-96/kira-96.github.io/tree/main/LICENSE>CC-BY-4.0</a></span> ·
 <span>Powered by
 <a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
 <a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>

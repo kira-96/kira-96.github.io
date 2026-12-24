@@ -49,10 +49,11 @@
 </span><span class=lnt>4
 </span><span class=lnt>5
 </span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-Makefile data-lang=Makefile><span class=line><span class=cl><span class=c># 添加以下内容
-</span></span></span><span class=line><span class=cl><span class=err>ifneq</span> <span class=err>(</span><span class=k>$(</span><span class=nv>DEVGPIO</span><span class=k>)</span><span class=err>,)</span>
-</span></span><span class=line><span class=cl><span class=nv>example_DBD</span> <span class=o>+=</span> devgpio.dbd
+</span></span></span><span class=line><span class=cl><span class=cp>ifneq ($(DEVGPIO),)
+</span></span></span><span class=line><span class=cl><span class=nv>example_DBD</span> <span class=o>+=</span> devgpio.dbd
 </span></span><span class=line><span class=cl><span class=nv>example_LIBS</span> <span class=o>+=</span> devgpio
-</span></span><span class=line><span class=cl><span class=err>endif</span></span></span></code></pre></td></tr></table></div></div></div></div><ol start=3><li>编写<code>db</code></li></ol><p>例：添加<code>exampleApp/Db/gpio.db</code></p><div class=mac-codeblock><div class=mac-titlebar><div class=mac-left-group aria-hidden=true><span class=mac-close></span>
+</span></span><span class=line><span class=cl><span class=cp>endif
+</span></span></span></code></pre></td></tr></table></div></div></div></div><ol start=3><li>编写<code>db</code></li></ol><p>例：添加<code>exampleApp/Db/gpio.db</code></p><div class=mac-codeblock><div class=mac-titlebar><div class=mac-left-group aria-hidden=true><span class=mac-close></span>
 <span class=mac-minimize></span>
 <span class=mac-expand></span></div><div class=mac-title title=Db/gpio.db>Db/gpio.db</div><div class=mac-right-group><button class=fold-button type=button title="折叠 / 展开" aria-label=折叠或展开代码 aria-expanded=true>
 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div></div><div class=mac-content><div class=highlight title=Db/gpio.db><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1

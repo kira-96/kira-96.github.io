@@ -25,10 +25,12 @@ GifCam [Windows]
 ...</p></div><footer class=entry-footer><span title=2020-02-22T10:43:10+08:00>2020年2月22日</span>&nbsp;·&nbsp;<span>1 分钟</span>&nbsp;·&nbsp;<span>296 字</span></footer><a class=entry-link aria-label="post link to 个人常用软件分享" href=https://kira-96.github.io/posts/%E4%B8%AA%E4%BA%BA%E5%B8%B8%E7%94%A8%E8%BD%AF%E4%BB%B6%E5%88%86%E4%BA%AB/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>鸿蒙系统Qt应用开发</h2></header><div class=entry-content><p>前言 本文记录在 Windows 开发主机 上搭建 Qt for HarmonyOS 开发环境，并将 Qt 5.15.16 应用部署到 HarmonyOS 模拟器的完整过程。
 主要内容包括：
 Qt 5.15.16 HarmonyOS 快照源码下载 Windows 下配置 Qt Creator、Clang、Make 工具和 SDK 交叉编译 Qt 库 配置 Qt Creator 创建 HarmonyOS 工程 最终在 x86_64 HarmonyOS 模拟器上运行成功，自定义 Qt 应用。
-1. Qt版本与开发环境 使用的 Qt 快照地址：
-code https://download.qt.io/snapshots/qt/qt-for-harmonyos/5.15.16/ 下载的源码包：
-code qt-harmonyos-src-5.15.16-20260930.zip 开发环境大致为：
-...</p></div><footer class=entry-footer><span title=2026-12-21T08:47:07+08:00>2026年12月21日</span>&nbsp;·&nbsp;<span>4 分钟</span>&nbsp;·&nbsp;<span>706 字</span></footer><a class=entry-link aria-label="post link to 鸿蒙系统Qt应用开发" href=https://kira-96.github.io/posts/%E9%B8%BF%E8%92%99%E7%B3%BB%E7%BB%9Fqt%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>Qt Remote Objects 简单使用</h2></header><div class=entry-content><p>介绍 Qt Remote Objects 是Qt推出的进程间通信（IPC）模块，用于实现进程间或远程网络间通信，简化分布式系统的开发。通过抽象底层通信细节，让开发者能够像操作本地对象一样调用远程对象的属性和方法。
+1. Qt版本与开发环境 使用的 Qt 快照地址：https://download.qt.io/snapshots/qt/qt-for-harmonyos/5.15.16/
+下载的源码包：qt-harmonyos-src-5.15.16-20260930.zip
+开发环境为：
+Qt Creator； DevEco Studio； HarmonyOS SDK 与 Native 工具链； x86_64 HarmonyOS 模拟器； Qt Wiki 发布页标注该版本面向 HarmonyOS API 20+，但具体兼容性仍应以实际 SDK、系统镜像和设备为准。
+2. Windows 下的交叉编译准备 2.1 安装基础工具 提前安装好以下工具：
+...</p></div><footer class=entry-footer><span title=2026-12-21T08:47:07+08:00>2026年12月21日</span>&nbsp;·&nbsp;<span>4 分钟</span>&nbsp;·&nbsp;<span>724 字</span></footer><a class=entry-link aria-label="post link to 鸿蒙系统Qt应用开发" href=https://kira-96.github.io/posts/%E9%B8%BF%E8%92%99%E7%B3%BB%E7%BB%9Fqt%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>Qt Remote Objects 简单使用</h2></header><div class=entry-content><p>介绍 Qt Remote Objects 是Qt推出的进程间通信（IPC）模块，用于实现进程间或远程网络间通信，简化分布式系统的开发。通过抽象底层通信细节，让开发者能够像操作本地对象一样调用远程对象的属性和方法。
 关键组成
 源对象（Source）
 在服务端定义实际对象，对外暴露数据和方法。例如，一个控制设备的类可能包含状态属性和控制指令方法。 副本对象（Replica）

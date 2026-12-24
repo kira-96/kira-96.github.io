@@ -55,9 +55,9 @@
 </span></span><span class=line><span class=cl>
 </span></span><span class=line><span class=cl><span class=c># To build SNL programs, SNCSEQ must be defined
 </span></span></span><span class=line><span class=cl><span class=c># in the &lt;top&gt;/configure/RELEASE file
-</span></span></span><span class=line><span class=cl><span class=err>ifneq</span> <span class=err>(</span><span class=k>$(</span><span class=nv>SNCSEQ</span><span class=k>)</span><span class=err>,)</span>
-</span></span><span class=line><span class=cl>    <span class=c># Build sncExample into iocExampleSupport
-</span></span></span><span class=line><span class=cl>    <span class=nv>sncExample_SNCFLAGS</span> <span class=o>+=</span> +r
+</span></span></span><span class=line><span class=cl><span class=cp>ifneq ($(SNCSEQ),)
+</span></span></span><span class=line><span class=cl>    <span class=c1># Build sncExample into iocExampleSupport</span>
+</span></span><span class=line><span class=cl>    <span class=nv>sncExample_SNCFLAGS</span> <span class=o>+=</span> +r
 </span></span><span class=line><span class=cl>    <span class=nv>iocExample_DBD</span> <span class=o>+=</span> sncExample.dbd
 </span></span><span class=line><span class=cl>    <span class=c1># A .stt sequence program is *not* pre-processed:</span>
 </span></span><span class=line><span class=cl>    <span class=nv>iocExampleSupport_SRCS</span> <span class=o>+=</span> sncExample.stt
@@ -71,8 +71,8 @@
 </span></span><span class=line><span class=cl>    <span class=nv>sncProgram_SRCS</span> <span class=o>+=</span> sncProgram.st
 </span></span><span class=line><span class=cl>    <span class=nv>sncProgram_LIBS</span> <span class=o>+=</span> seq pv
 </span></span><span class=line><span class=cl>    <span class=nv>sncProgram_LIBS</span> <span class=o>+=</span> <span class=k>$(</span>EPICS_BASE_HOST_LIBS<span class=k>)</span>
-</span></span><span class=line><span class=cl><span class=err>endif</span>
-</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cp>endif
+</span></span></span><span class=line><span class=cl>
 </span></span><span class=line><span class=cl><span class=err>...</span></span></span></code></pre></td></tr></table></div></div></div></div><div class=mac-codeblock><div class=mac-titlebar><div class=mac-left-group aria-hidden=true><span class=mac-close></span>
 <span class=mac-minimize></span>
 <span class=mac-expand></span></div><div class=mac-title title=sncExample.dbd>sncExample.dbd</div><div class=mac-right-group><button class=fold-button type=button title="折叠 / 展开" aria-label=折叠或展开代码 aria-expanded=true>
