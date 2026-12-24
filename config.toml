@@ -9,6 +9,7 @@ theme = "PaperMod"
 
 enableInlineShortcodes = true
 enableEmoji = true
+enableGitInfo = true
 enableRobotsTXT = true
 buildDrafts = true
 buildFuture = false

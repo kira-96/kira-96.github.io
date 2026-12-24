@@ -1,7 +1,7 @@
 ---
 title: 鸿蒙系统Qt应用开发
 date: 2026-12-21T08:47:07+08:00
-lastmod: 2026-12-21T08:47:07+08:00
+lastmod: 2026-12-24T08:43:20+08:00
 draft: false
 description: Qt 接入鸿蒙系统完整记录
 tags: ["Qt", "鸿蒙"]
@@ -27,19 +27,11 @@ categories: ["Qt"]
 
 ## 1. Qt版本与开发环境
 
-使用的 Qt 快照地址：
+使用的 Qt 快照地址：`https://download.qt.io/snapshots/qt/qt-for-harmonyos/5.15.16/`
 
-```
-https://download.qt.io/snapshots/qt/qt-for-harmonyos/5.15.16/
-```
+下载的源码包：**qt-harmonyos-src-5.15.16-20260930.zip**
 
-下载的源码包：
-
-```
-qt-harmonyos-src-5.15.16-20260930.zip
-```
-
-开发环境大致为：
+开发环境为：
 
 - Qt Creator；
 - DevEco Studio；
@@ -63,17 +55,9 @@ Qt Wiki 发布页标注该版本面向 HarmonyOS API 20+，但具体兼容性仍
 
 ### 2.2 解压源码
 
-将下载的Qt源码解压到较短、无中文、无空格的路径，例如：
+将下载的Qt源码解压到较短、无中文、无空格的路径，例如：`D:\harmonyos\qt-harmonyos-src-5.15.16`
 
-```
-D:\harmonyos\qt-harmonyos-src-5.15.16
-```
-
-注意：MingW 工具链和 HarmonyOS SDK 路径也不要有中文或空格，例如：
-
-```
-D:\harmonyos\mingw64
-```
+注意：MingW 工具链和 HarmonyOS SDK 路径也不要有中文或空格，例如：`D:\harmonyos\mingw64`
 
 ### 2.3 配置编译环境
 
@@ -85,17 +69,9 @@ SET OHOS_ARCH=x86_64
 :: SET OHOS_ARCH=arm64-v8a
 ```
 
-本次使用的是 `x86_64` 模拟器，因此目标 ABI 为：
+本次使用的是 `x86_64` 模拟器，因此目标 ABI 为：`x86_64`
 
-```
-x86_64
-```
-
-后续如果部署到 ARM 真机，需要单独再构建：
-
-```
-arm64-v8a
-```
+如果部署到 ARM 真机，需要单独再构建：`arm64-v8a`
 
 配置 OHOS-SDK
 
@@ -196,74 +172,55 @@ lib/libQt5Core.so
 lib/libQt5Gui.so
 lib/libQt5Widgets.so
 ```
-以及 HarmonyOS 平台插件：
-
-```
-plugins/platforms/libqohos.so
-```
+以及 HarmonyOS 平台插件：`plugins/platforms/libqohos.so`
 
 使用 SDK 自带的 `llvm-readelf` 检查架构：
 
-```
+``` shell
 llvm-readelf -h libqohos.so
 ```
 
 x86_64 应显示：
 
-```
-Machine: Advanced Micro Devices X86-64
-```
+**Machine: Advanced Micro Devices X86-64**
 
 ARM64 应显示：
 
-```
-Machine: AArch64
-```
-
-常见目录如下：
-
-```
-entry/libs/x86_64/
-entry/libs/arm64-v8a/
-```
-
-不能把 `arm64-v8a` 库放进 `x86_64` 目录，也不能混用 32 位和 64 位产物。
+**Machine: AArch64**
 
 ## 4. 配置 Qt Creator
 
 在 Qt Creator 中添加构建套件Kit：
 
 1. 编译器 → 添加 → Custom
-   - 名称：OHOS-Clang（示例）
-   - C compiler path：%{NATIVE_OHOS_SDK}\llvm\bin\clang.exe
-   - C++ compiler path：%{NATIVE_OHOS_SDK}\llvm\bin\clang++.exe
-   - Make path：D:\Strawberry\c\bin\mingw32-make.exe
-   - ABI：x86-linux-generic-elf-64bit/arm-linux-generic-elf-64bit
-   - Error parser：Clang
+   - 名称：*OHOS-Clang*（示例）
+   - **C compiler path**：`%{NATIVE_OHOS_SDK}\llvm\bin\clang.exe`
+   - **C++ compiler path**：`%{NATIVE_OHOS_SDK}\llvm\bin\clang++.exe`
+   - **Make path**：`D:\Strawberry\c\bin\mingw32-make.exe`
+   - **ABI**：`x86-linux-generic-elf-64bit`/`arm-linux-generic-elf-64bit`
+   - **Error parser**：`Clang`
 
 2. 调试器 → 添加
-   - 名称：OHOS LLDB
-   - 路径：%{NATIVE_OHOS_SDK}\llvm\bin\lldb.exe
+   - **名称**：*OHOS LLDB*
+   - **路径**：`%{NATIVE_OHOS_SDK}\llvm\bin\lldb.exe`
 
 3. Qt 版本 → 添加
-   - 名称：Qt %{Qt:Version} (OHOS x86_64)
-   - qmake path: %{INSTALL_DIR}/bin/qmake.exe
+   - **名称**：*Qt %{Qt:Version} (OHOS x86_64)*
+   - **qmake path**: `%{INSTALL_DIR}/bin/qmake.exe`
 
 4. 构建套件(Kit) → 添加
-   - 名称：OHOS Qt %{Qt:Version} x86_64
-   - 编译器：OHOS-Clang
-   - 调试器：OHOS LLDB
-   - Sysroot：%{NATIVE_OHOS_SDK}\sysroot
-   - Qt 版本：Qt %{Qt:Version} (OHOS x86_64)
-   - Mkspec：ohos-clang
-   - CMake Tool：System CMake
-   - Edit Build Environment：NATIVE_OHOS_SDK=%{NATIVE_OHOS_SDK}
+   - **名称**：*OHOS Qt %{Qt:Version} x86_64*
+   - **编译器**：*OHOS-Clang*
+   - **调试器**：*OHOS LLDB*
+   - **Qt 版本**：*Qt %{Qt:Version} (OHOS x86_64)*
+   - **Sysroot**：`%{NATIVE_OHOS_SDK}\sysroot`
+   - **Mkspec**：*ohos-clang*
+   - **CMake Tool**：*System CMake*
+   - **Edit Build Environment**：`NATIVE_OHOS_SDK=%{NATIVE_OHOS_SDK}`
 
-- qmake 指向 HarmonyOS 交叉编译版本；
-- Clang 指向 SDK 中的交叉编译器；
-- sysroot 指向对应目标 ABI 的 SDK 环境；
-- Make 工具可执行；
-- 构建目录与源码目录分离。
+- `qmake` 指向 HarmonyOS 交叉编译版本；
+- `Clang` 指向 SDK 中的交叉编译器；
+- `sysroot` 指向对应目标 ABI 的 SDK 环境；
 
 ## 5. 编译 Qt 应用库
 
@@ -272,6 +229,25 @@ entry/libs/arm64-v8a/
 使用 Qt Creator 创建 Qt Widgets Application，选择构建套件 *OHOS Qt 5.15.16 x86_64*，构建。
 
 查看构建目录，应该生成有`libyour_app.so`。
+
+### 使用 HarmonyOS 控件样式
+
+> [!NOTE] HarmonyOS 控件样式
+> 此步骤不是必需的，如果想要Qt控件样式和原生鸿蒙控件样式类似，可以这样做。
+
+在`QApplication`之前设置环境变量`QT_STYLE_OVERRIDE=qohosstyle`，在后续步骤将`plugins/styles/libqohosstyle.so`复制到 HarmonyOS 工程的相应目录。
+
+``` cpp {title="main.cpp", hl_lines=3}
+int main(int argc, char *argv[])
+{
+    qputenv("QT_STYLE_OVERRIDE", "qohosstyle");
+
+    QApplication a(argc, argv);
+    MainWindow w;
+    w.show();
+    return QApplication::exec();
+}
+```
 
 ## 6. 创建 HarmonyOS 工程
 
@@ -301,12 +277,15 @@ entry/libs/x86_64/
 ├── libQt5Widgets.so
 ├── libqohos.so
 ├── libc++_shared.so
-└── 其他依赖.so
+└── styles/
+    └── libqohosstyle.so
 ```
+
+不能把 `arm64-v8a` 库放进 `x86_64` 目录，也不能混用 32 位和 64 位产物。
 
 可以使用 `llvm-readelf` 检查应用库的动态依赖：
 
-```
+``` shell
 llvm-readelf -d libyour_app.so
 ```
 
@@ -357,32 +336,32 @@ export const LOG_TAG = 'ohosQtTemplate';
 
 检查设备连接：
 
-``` sh
+``` shell
 hdc list targets
 ```
 
 进入设备终端：
 
-``` sh
+``` shell
 hdc shell
 ```
 
 复制文件到设备：
 
-``` sh
+``` shell
 hdc file send xxx /data/local/tmp/
 hdc file recv /data/local/tmp/xxx ./
 ```
 
 查看 API 版本：
 
-``` sh
+``` shell
 hdc shell param get const.ohos.apiversion
 ```
 
 实时查看日志：
 
-``` sh
+``` shell
 hilog -D <domain> -T <tag>
 ```
 
